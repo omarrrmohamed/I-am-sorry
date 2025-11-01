@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For You — I'm Sorry</title>
+<meta name="description" content="I am so sorry I promise you to change.">
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --accent:#ff6b81;
+    --muted:#98a0b3;
+    --glass: rgba(255,255,255,0.03);
+    --maxw:900px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#071024 0%, #07162a 100%); color:#e6eef8;}
+  .wrap{max-width:var(--maxw);margin:24px auto;padding:20px;}
+  header{display:flex;gap:16px;align-items:center}
+  .hero{
+    background: linear-gradient(90deg, rgba(255,107,129,0.06), rgba(0,0,0,0));
+    border-radius:14px;padding:28px;display:flex;gap:18px;align-items:center;
+    box-shadow:0 6px 18px rgba(2,6,23,0.6);
+  }
+  .hero img{width:110px;height:110px;border-radius:12px;object-fit:cover;border:2px solid rgba(255,255,255,0.06)}
+  .hero h1{margin:0;font-size:22px}
+  .hero p{margin:6px 0 0;color:var(--muted)}
+  main{margin-top:18px;display:grid;gap:18px}
+  .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+  h2{margin:0 0 10px}
+  .timeline{display:flex;flex-direction:column;gap:12px}
+  .event{display:flex;gap:12px;align-items:center}
+  .event img{width:72px;height:72px;border-radius:10px;object-fit:cover;flex-shrink:0}
+  .apology-text{white-space:pre-wrap;line-height:1.45;color:#f0f6ff}
+  .small{color:var(--muted);font-size:14px}
+  .controls{display:flex;gap:10px;align-items:center;margin-top:10px}
+  button{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.02));border:0;padding:10px 14px;border-radius:10px;color:#fff;cursor:pointer}
+  button.primary{background:linear-gradient(90deg,var(--accent),#ff8fa3);font-weight:700}
+  .promise{background:linear-gradient(90deg, rgba(255,107,129,0.06), rgba(0,0,0,0));padding:14px;border-radius:10px}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:6px}
+  /* responsive */
+  @media (max-width:600px){
+    .hero{flex-direction:row}
+    .hero img{width:84px;height:84px}
+  }
+  /* confetti canvas */
+  #confetti { position:fixed; pointer-events:none; left:0; top:0; width:100%; height:100%; z-index:9999; display:none; }
+  /* hearts animation */
+  .hearts {position:relative;height:34px;overflow:visible}
+  .heart {position:absolute;left:50%;transform:translateX(-50%);bottom:-10px;width:18px;height:18px;opacity:0;animation:rise 2s ease-out forwards}
+  @keyframes rise{
+    0%{transform:translateX(-50%) translateY(0) scale(.6);opacity:1}
+    100%{transform:translateX(calc(-50% + var(--x))) translateY(-160px) scale(1);opacity:0}
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <header>. 
+    <div class="hero" style="width:100%">
+      <img id="heroPhoto" src="YOUR_IMAGE.jpg" alt="Us">
+      <div style="flex:1">
+        <h1 id="heroTitle">For you — I’m sorry</h1>
+        <p id="heroSub" class="small">This site is my heart on a page. Read when you're ready.</p>
+      </div>
+      <div style="text-align:right">
+        <div class="small">— <strong id="yourName">[Your name]</strong></div>
+        <div class="small">Date: <span id="todayDate"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Our story</h2>
+      <div class="timeline" id="timeline">
+        <div class="event">
+          <img src="YOUR_PHOTO1.jpg" alt="">
+          <div>
+            <div><strong>How we met</strong></div>
+            <div class="small">A short caption — where, when, how you felt.</div>
+          </div>
+        </div>
+        <div class="event">
+          <img src="YOUR_PHOTO2.jpg" alt="">
+          <div>
+            <div><strong>That silly day</strong></div>
+            <div class="small">A caption with a tiny memory or an inside joke.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>My apology</h2>
+      <div class="apology-text" id="apologyText">
+I messed up. I said/did things that hurt you and I'm truly sorry. I can't take it back, but I can own it, learn from it, and make things right. I love you and I miss you.
+      </div>
+
+      <div class="controls">
+        <audio id="voiceNote" src="YOUR_VOICE.mp3"></audio>
+        <button id="playVoice">▶ Listen to my voice note</button>
+        <button id="downloadVoice">⬇ Download voice note</button>
+      </div>
+      <p class="small" style="margin-top:8px">Tip: record a 30–90 second raw voice note — short, honest, no scripts. Replace `YOUR_VOICE.mp3` with your file.</p>
+    </section>
+
+    <section class="card">
+      <h2>What you mean to me</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+        <div class="card promise">
+          <strong>Your laugh</strong>
+          <div class="small">It cuts through any bad day.</div>
+        </div>
+        <div class="card promise">
+          <strong>Your honesty</strong>
+          <div class="small">It challenges me to be better.</div>
+        </div>
+        <div class="card promise">
+          <strong>Your patience</strong>
+          <div class="small">I don't deserve it, but I'm grateful.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>My promise</h2>
+      <div class="promise" id="promiseText">
+        I promise to listen, to apologize without excuses, and to do the hard work so I don't hurt you again. I will check in more, explain less, and show up.
+      </div>
+
+      <div style="margin-top:14px">
+        <button class="primary" id="forgiveBtn">If you're ready — click here</button>
+        <div style="height:8px"></div>
+        <div class="hearts" id="hearts"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>After you press the button</h2>
+      <div class="small">If you forgive me: I'll call and we can talk. If you need time: take it — I'll be here. No pressure. I made this to mean what I say.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Private page — made with ♥. If this reached you unexpectedly, I'm sorry for the trouble.</div>
+  </footer>
+</div>
+
+<script>
+  // Date
+  document.getElementById('todayDate').textContent = new Date().toLocaleDateString();
+
+  // Voice controls
+  const voice = document.getElementById('voiceNote');
+  const playBtn = document.getElementById('playVoice');
+  const downBtn = document.getElementById('downloadVoice');
+  playBtn.addEventListener('click',()=>{
+    if(voice.paused){ voice.play(); playBtn.textContent='⏸ Pause voice note'; }
+    else { voice.pause(); playBtn.textContent='▶ Listen to my voice note'; }
+  });
+  downBtn.addEventListener('click',()=>{
+    const a=document.createElement('a'); a.href=voice.src; a.download='voice-note.mp3'; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // Forgive button -> confetti + hearts
+  const c = document.getElementById('confetti'), ctx = c.getContext('2d');
+  function resizeCanvas(){ c.width = innerWidth; c.height = innerHeight; }
+  addEventListener('resize', resizeCanvas); resizeCanvas();
+
+  function launchConfetti(){
+    c.style.display='block';
+    const particles = [];
+    const colors = ['#ff6b81','#ffd166','#7ae7c7','#c7b3ff','#8fb8ff'];
+    for(let i=0;i<120;i++){
+      particles.push({
+        x: innerWidth/2 + (Math.random()-0.5)*200,
+        y: innerHeight/2 + (Math.random()-0.5)*120,
+        vx: (Math.random()-0.5)*6,
+        vy: (Math.random()-4)*4,
+        size: Math.random()*6+4,
+        color: colors[Math.floor(Math.random()*colors.length)],
+        life: Math.random()*80+60
+      });
+    }
+    let raf;
+    function frame(){
+      ctx.clearRect(0,0,c.width,c.height);
+      for(let p of particles){
+        p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life--;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x,p.y,p.size, p.size*0.6);
+      }
+      if(particles.some(p=>p.life>0)) raf = requestAnimationFrame(frame);
+      else { cancelAnimationFrame(raf); c.style.display='none'; ctx.clearRect(0,0,c.width,c.height); }
+    }
+    frame();
+  }
+
+  function tinyHearts(){
+    const hearts = document.getElementById('hearts');
+    for(let i=0;i<8;i++){
+      const el = document.createElement('div');
+      el.className='heart';
+      el.style.setProperty('--x', (Math.random()*160-80)+'px');
+      el.style.left = (Math.random()*80+10)+'%';
+      el.style.background = "url('data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'><path fill='${encodeURIComponent("#ff6b81")}' d='M23.6 0c-2.9 0-5.3 1.8-6.6 3.9C15.7 1.8 13.3 0 10.4 0 4.7 0 0 4.8 0 10.7 0 18.9 10.5 24.6 16 29c5.5-4.4 16-10.1 16-18.3C32 4.8 27.3 0 23.6 0z'/></svg>`) + "')";
+      el.style.backgroundSize='cover';
+      hearts.appendChild(el);
+      setTimeout(()=> el.remove(), 2400);
+    }
+  }
+
+  document.getElementById('forgiveBtn').addEventListener('click', ()=>{
+    launchConfetti();
+    tinyHearts();
+    // change text
+    const btn = document.getElementById('forgiveBtn');
+    btn.textContent = "Thank you ♥";
+    btn.disabled = true;
+    setTimeout(()=> {
+      const promise = document.getElementById('promiseText');
+      promise.innerText = "Thank you. I won't waste this chance.";
+    },1200);
+  });
+
+  // Helpful: allow quick editing via double click (dev convenience)
+  document.addEventListener('dblclick', e=>{
+    const el = e.target;
+    if(el && el.classList && (el.classList.contains('apology-text') || el.id==='heroTitle' || el.id==='promiseText')){
+      const newText = prompt("Edit text:", el.innerText);
+      if(newText!=null) el.innerText = newText;
+    }
+  });
+</script>
+</body>
+</html>
